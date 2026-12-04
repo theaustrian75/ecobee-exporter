@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM rust:1-alpine3.24 AS builder
+FROM rust:1-alpine3.25 AS builder
 
 RUN apk upgrade --no-cache \
     && apk add --no-cache musl-dev pkgconfig
@@ -12,7 +12,7 @@ COPY src ./src
 
 RUN cargo build --locked --release --bin ecobee-exporter --bin ecobee-login
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 LABEL org.opencontainers.image.description="Prometheus exporter for Ecobee thermostats."
 
